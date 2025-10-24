@@ -1,0 +1,6 @@
+# Evita que se copien los módulos locales
+node_modules
+
+# Evita que se copien archivos de log
+*.log
+.env

@@ -1,0 +1,65 @@
+# version: '3.8' # Obsoleto, está bien borrarlo o comentarlo
+
+services:
+  # --- 1. SERVICIO DE FRONTEND (ANGULAR) ---
+  frontend-david:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: angular_front_david
+    restart: always
+    ports:
+      - "3000:3000" 
+    depends_on:
+      - api-david
+    networks:
+      - platinum-network
+
+  # --- 2. SERVICIO DE BACKEND (API NODE.JS) ---
+  api-david:
+    build:
+      context: ./backend 
+      dockerfile: Dockerfile 
+    container_name: node_api_david 
+    restart: always
+    ports:
+      - "5000:5000" 
+    environment:
+      DB_HOST: db-guzman               # Apunta al nombre del servicio de la BD
+      DB_USER: david_user              # El usuario que creamos en la BD
+      DB_PASSWORD: tu_clave_api_segura # <-- CORREGIDO: Clave que usa la API
+      DB_DATABASE: david_db            # Nombre de la BD
+      DB_PORT: 3306                    # Puerto DENTRO de la red de Docker
+      PORT: 5000                       # Puerto para tu API
+    depends_on:
+      - db-guzman 
+    networks:
+      - platinum-network 
+
+  # --- 3. SERVICIO DE BASE DE DATOS (MYSQL) ---
+  db-guzman:
+    image: mysql:8.0
+    container_name: mysql_db_guzman 
+    command: --default-authentication-plugin=mysql_native_password
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: tu_clave_root_muy_segura # Clave para el usuario root de MySQL
+      MYSQL_DATABASE: david_db                      # Nombre de la BD que se crea
+      MYSQL_USER: david_user                        # Usuario que se crea
+      MYSQL_PASSWORD: tu_clave_api_segura           # <-- CORREGIDO: Clave que se le pone a david_user
+    ports:
+      - "3307:3306" # (Puerto 3307 en tu PC -> 3306 en el contenedor)
+    volumes:
+      - guzman-db-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - platinum-network 
+
+# --- DEFINICION DE REDES Y VOLUMENES ---
+volumes:
+  guzman-db-data:
+    name: guzman-db-data 
+
+networks:
+  platinum-network: 
+    driver: bridge

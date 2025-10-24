@@ -1,0 +1,12 @@
+<header class="w-full bg-[#ffffff] h-20 flex items-center shadow-md">
+    <div class="flex items-center pl-72 justify-between w-full gap-7">
+        <img src="./assets/logo.png" alt="" class="w-40 cursor-pointer" (click)="home()" title="Home">
+        <div class="flex items-center space-x-12 text-[2.1vh] text-[#777272] font-bold flex-grow">
+            <p class="hover:bg-[#e3e3e3] cursor-pointer px-3 rounded-3xl duration-150" (click)="alumnos()">Alumnos</p>
+        </div>
+        <div class="flex justify-end mr-7">
+            <img src="./assets/logout.png" alt="" class="w-8 opacity-70 cursor-pointer 
+            hover:bg-[#e3e3e3] hover:rounded-3xl" (click)="goToDashboard()">
+        </div>
+    </div>
+</header>

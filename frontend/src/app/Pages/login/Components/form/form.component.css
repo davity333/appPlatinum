@@ -1,0 +1,12 @@
+#fondo{
+    height: 39vh;
+    width: 100%;
+    background-image: url("../../../../../../public/assets/up.png");
+    background-size: cover;
+}
+
+#texto{
+    font-family: "Jockey One", serif;
+    font-weight: 400;
+    font-style: normal;
+}

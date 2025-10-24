@@ -1,0 +1,55 @@
+<div class="p-8">
+    <div id="fondo" class="w-full h-44 bg-[#e7e7c6] rounded-2xl flex items-center justify-center
+    shadow-[inset_2px_5px_34px_10px_rgba(204,204,204,0.39)]">
+    </div>
+
+    <section class="mt-8">
+    <p class="text-[4vh] font-bold">Bienvenido</p>
+    <p class="text-justify mt-2 font-sans">En esta plataforma, los maestros pueden gestionar su aula de manera sencilla y organizada. 
+        Desde su panel de control, tienen la posibilidad de agregar alumnos, asignar materias y 
+        crear tareas con fechas de entrega. Además, pueden revisar los trabajos enviados, enviar 
+        notificaciones y mantener una comunicación fluida con los estudiantes. Todo en un entorno 
+        intuitivo y fácil de usar, diseñado para optimizar la enseñanza y el aprendizaje.</p>
+
+        <section class="flex gap-10">
+            <div class="bg-[#ffffffb1] w-60 h-32 shadow-md mt-7 rounded-2xl border-[0.1vh] border-[#00000023] p-4">
+                <h1 class="font-medium">Total de alumnos</h1>
+                <h1 class="mt-1">2</h1>
+                <h1 class="font-medium">publicaciones creadas</h1>
+                <h1 class="mt-1">{{lenghtHomeworks}}</h1>
+            </div>
+
+            <div class="bg-[#ffffffb1] w-full h-32 shadow-md mt-7 rounded-2xl border-[0.1vh] border-[#00000023] p-4 flex items-center gap-4
+            hover:bg-[#f1efef99] cursor-pointer" (click)="openModal()">
+                <img src="./assets/ali.png" alt="" class="rounded-full bg-white w-14 ml-5">
+                <h1 class="text-[#00000099]">Crear Tarea</h1>
+            </div>
+        </section>
+
+        <div class="space-y-4 mt-5">
+            <div *ngFor="let item of homework" 
+                class="bg-[#f6f4f0] p-5 rounded-xl shadow-md border border-gray-300 flex justify-between items-center hover:bg-[#edecea]">
+                
+                <!-- Contenedor izquierdo -->
+                <div class="flex  gap-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#666666">
+                        <path d="M200-640h560v-80H200v80Zm0 0v-80 80Zm0 560q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v227q-19-9-39-15t-41-9v-43H200v400h252q7 22 16.5 42T491-80H200Zm520 40q-83 0-141.5-58.5T520-240q0-83 58.5-141.5T720-440q83 0 141.5 58.5T920-240q0 83-58.5 141.5T720-40Zm67-105 28-28-75-75v-112h-40v128l87 87Z"/>
+                    </svg>
+                    <div>
+                        <p class="font-medium text-2xl text-[#00000082]">{{ item.nameHomework }}</p>
+                        <p class="text-gray-600">Fecha de entrega: {{ item.dateDelivery }}</p>
+                    </div>
+                </div>
+        
+                <!-- Contenedor derecho -->
+                <div>
+                    <p class="text-gray-800 font-bold">{{ item.points }} puntos</p>
+                </div>
+        
+            </div>
+        </div>
+              
+        
+    </section>
+</div>
+<app-modal-homework *ngIf="showModal" (close)="closeModal()"></app-modal-homework>

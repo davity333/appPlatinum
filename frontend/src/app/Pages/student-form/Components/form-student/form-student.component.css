@@ -1,0 +1,6 @@
+#fondo{
+    background-image: url("../../../../../../public/assets/alumnos.png");
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+}

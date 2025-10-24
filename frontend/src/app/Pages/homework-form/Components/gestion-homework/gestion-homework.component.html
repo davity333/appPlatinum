@@ -1,0 +1,48 @@
+<section class="p-8">
+    <p class="text-[4vh] font-bold">Editar tarea</p>
+
+    <form action="" class="mt-4" [formGroup]="homeworkForm">
+        <div>
+            <label for="nombre" class="block text-[2.2vh] font-medium text-gray-700">Titulo</label>
+            <input type="text" id="nombre" name="nombre" required 
+            class="w-[80vh] px-4 py-2 mt-2 border border-gray-300 rounded-md 
+            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" 
+            formControlName="nameHomework">
+        </div>
+
+        <div class="mt-5">
+            <label for="Descripción" class="block text-[2.2vh] font-medium text-gray-700">Descripción</label>
+            <textarea type="text" id="apellido" name="apellido" required 
+            class="w-full h-28 px-4 py-2 mt-2 border border-gray-300 rounded-md focus:outline-none 
+            focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none" 
+            formControlName="descriptionHomework"
+            >
+            </textarea>
+        </div>
+
+        <div class="flex items-start gap-x-14">
+            <!-- Fecha de entrega -->
+            <div class="mt-5 flex flex-col">
+                <label for="fecha" class="block text-[2.2vh] font-medium text-gray-700">Fecha de entrega</label>
+                <input type="date" id="fecha" name="fecha" 
+                    class="mt-2 border border-gray-300 rounded-md px-4 py-2 w-[30vh] 
+                    focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" 
+                    formControlName="dateDelivery"
+                    >
+            </div>
+
+            <div class="mt-5 flex flex-col">
+                <label for="puntos" class="block text-[2.2vh] font-medium text-gray-700">Puntos</label>
+                <input type="number" id="puntos" min="1" max="100"
+                    class="mt-2 border-2 border-gray-300 rounded-md px-4 py-2 w-[30vh] 
+                    focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" 
+                    formControlName="points" >
+            </div>
+        </div>
+
+        <div class="mt-7">
+            <button class="px-8 py-2 bg-[#5989d0] text-white hover:bg-[#617ead] rounded-3xl cursor-pointer" id="botones" type="button" (click)="updateHomework()">Actualizar</button>
+        </div>
+
+    </form>
+</section>

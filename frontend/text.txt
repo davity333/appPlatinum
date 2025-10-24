@@ -1,0 +1,2 @@
+RECARGAR TODA LA PAGINA
+location.reload();

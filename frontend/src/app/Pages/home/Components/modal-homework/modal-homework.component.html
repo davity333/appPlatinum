@@ -1,0 +1,39 @@
+<div id="fondo">
+    <div id="modal">
+        <form id="body" [formGroup]="homeworkForm">
+            <div class="flex justify-between items-center ">
+                <p id="titulo">Nueva tarea</p>
+            </div>
+            <p>Agrega una nueva tarea o publicación para mantener informados a los estudiantes. 
+                Completa los detalles como el título de la tarea, la fecha de entrega y los puntos 
+                asignados.</p>
+
+            <div class="input-group mt-4">
+                <label for="emisor">Titulo</label>
+                <input type="text" id="emisor" placeholder="Ingresa tu nombre" 
+                formControlName="nameHomework">
+            </div>
+
+            <div class="input-group">
+                <label for="informe">Descripción</label>
+                <textarea id="informe" placeholder="Escribe tu mensaje aquí..." formControlName="descriptionHomework"></textarea>
+            </div>
+            <div class="flex gap-20">
+                <div>
+                    <label for="fecha">Fecha de entrega</label>
+                    <input type="date" formControlName="dateDelivery">
+                </div>
+
+                <div>
+                    <label for="">Puntos</label>
+                    <input type="number" id="puntos" min="1" max="100" formControlName="points">
+                </div>
+            </div>
+            <div class="flex gap-8 mt-5">
+            <button class="px-8 py-2 bg-[#5989d0] text-white hover:bg-[#617ead]" id="botones" type="button" (click)="agregarTarea()">Agregar tarea</button>
+            <button type="button" id="cerrar" class="px-8 py-2 bg-[#fcfdff] hover:bg-gray-100
+            text-gray-500 border-[0.3vh] border-[#0000004e]" id="botones" (click)="closeModal()">Cerrar</button>
+
+            </div>
+        </form>
+</div>
